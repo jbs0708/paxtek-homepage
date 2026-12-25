@@ -1,0 +1,10 @@
+node_modules/
+dist/
+새 시안 보기.html
+.env*
+*.local
+.work/
+.pnpm-store/
+*.log
+.DS_Store
+Thumbs.db

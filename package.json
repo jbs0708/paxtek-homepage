@@ -1,0 +1,24 @@
+{
+  "name": "paxtek-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build && node scripts/offline.mjs",
+    "build:pages": "vite build --base=/paxtek-homepage/ --outDir=docs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "lucide-react": "^0.562.0",
+    "pretendard": "^1.3.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

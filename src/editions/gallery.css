@@ -1,0 +1,70 @@
+/* The index is shared by the web deployment and the single-file review. */
+.choice-index{
+  --blue:#0a2579;--ink:#131e2b;--sub:#596777;
+  max-width:1990px;margin:auto;width:91%;padding-bottom:6vh;color:var(--ink)
+}
+.choice-index header,.concept-tools,.concept-filter,.concept-size,.concept-filter button,.concept-title{display:flex;align-items:center}
+.choice-index header{min-height:clamp(79px,10.5vh,118px);gap:26px;border-bottom:1px solid #d8dee5}
+.choice-index .wordmark{width:clamp(130px,10vw,185px)}
+.choice-index header h1{font-size:clamp(19px,1.45vw,28px);line-height:1.12;font-weight:640;padding-left:26px;border-left:1px solid #c2ccd4}
+.choice-index .px-lang{margin-left:auto}
+.concept-tools{justify-content:space-between;gap:18px;margin:clamp(20px,3.55vh,48px) 0 clamp(22px,3.5vh,44px)}
+.concept-filter{gap:clamp(24px,2.5vw,48px)}
+.concept-filter button,.concept-size{min-height:44px;font-size:clamp(15px,1.12vw,20px);font-weight:550;color:var(--sub);gap:9px}
+.concept-filter button{border-bottom:2px solid transparent}
+.concept-filter button span{font:520 .85em var(--eng);letter-spacing:0}
+.concept-filter button[aria-pressed=true]{font-weight:690;color:var(--blue);border-color:currentColor}
+.concept-filter button:hover,.concept-size:hover,.concept-grid a:is(:hover,:focus-visible){color:var(--blue)}
+.concept-size{font-size:clamp(14px,1vw,18px);min-width:40px;justify-content:end}
+.concept-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(34px,5.3vh,68px) clamp(19px,1.75vw,36px)}
+.concept-grid.is-large{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.6vw}
+.concept-grid a{display:block;min-width:0;animation:px-in .36s ease both}
+.concept-grid figure{position:relative;background:#f3f5f8;aspect-ratio:16/10;transition:transform .25s,box-shadow .25s}
+.concept-grid figure:after{content:'';position:absolute;inset:0;border:1px solid #15243726;transition:border-color .22s}
+.concept-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.concept-title{gap:clamp(8px,.72vw,14px);margin-top:clamp(14px,1.22vw,23px);align-items:baseline}
+.concept-title h2{font-size:clamp(16px,1.31vw,26px);font-weight:670;letter-spacing:-.045em}
+.concept-title span{flex-shrink:0;white-space:nowrap;font:620 clamp(15px,1.16vw,23px)/1.1 var(--eng);letter-spacing:-.025em;color:#264d91}
+.concept-title svg{align-self:center;margin-left:auto;transition:transform .22s}
+.concept-grid p{font-size:clamp(14px,1vw,19px);line-height:1.5;color:var(--sub);margin-top:7px;letter-spacing:-.025em}
+.concept-grid.is-large h2{font-size:clamp(20px,1.65vw,32px)}
+.concept-grid.is-large p{font-size:clamp(15px,1.16vw,21px)}
+.concept-grid a:is(:hover,:focus-visible) figure{transform:translateY(-4px);box-shadow:0 10px 20px #1a304314}
+.concept-grid a:is(:hover,:focus-visible) figure:after{border-color:var(--blue)}
+.concept-grid a:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
+@media(max-width:1180px){
+  .concept-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 2.5vw}
+  .concept-grid.is-large{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .concept-title h2{font-size:18px}
+  .concept-title span{font-size:17px}
+}
+@media(max-width:830px){
+  .concept-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3.5vw}
+  .concept-grid.is-large{grid-template-columns:1fr}
+  .choice-index header{gap:20px}
+  .choice-index header h1{padding-left:20px}
+  .concept-tools{margin:18px 0 23px}
+}
+@media(max-width:570px){
+  .choice-index{width:91%}
+  .choice-index header{min-height:69px;gap:13px}
+  .choice-index header h1{font-size:16px;padding-left:13px;letter-spacing:-.045em}
+  .choice-index .wordmark{width:100px}
+  .concept-filter{gap:5vw}
+  .concept-filter button{gap:5px;font-size:15px}
+  .concept-size span{display:none}
+  .concept-tools{gap:5px;margin:12px 0 21px}
+  .concept-grid{row-gap:26px}
+  .concept-title{margin-top:11px;gap:7px}
+  .concept-title h2{font-size:clamp(14px,3.8vw,18px)}
+  .concept-title span{font-size:14px}
+  .concept-grid:not(.is-large) :is(svg,p){display:none}
+  .concept-grid.is-large .concept-title{margin-top:14px}
+}
+@media(max-width:365px){
+  .choice-index .wordmark{width:83px}
+  .choice-index header{gap:9px}
+  .choice-index header h1{font-size:15px;padding-left:9px}
+  .concept-filter{gap:4vw}
+  .concept-filter button{font-size:14px}
+}

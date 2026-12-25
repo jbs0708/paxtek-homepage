@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.webp binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
