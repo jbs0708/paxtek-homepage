@@ -16,8 +16,15 @@
 .concept-filter button[aria-pressed=true]{font-weight:690;color:var(--blue);border-color:currentColor}
 .concept-filter button:hover,.concept-size:hover,.concept-grid a:is(:hover,:focus-visible){color:var(--blue)}
 .concept-size{font-size:clamp(14px,1vw,18px);min-width:40px;justify-content:end}
-.concept-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(34px,5.3vh,68px) clamp(19px,1.75vw,36px)}
+.concept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,4.5vh,64px) clamp(19px,1.85vw,36px)}
+@media(min-width:1370px){
+  .concept-grid:not(.is-large):has(>a:nth-child(12)){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .concept-grid:not(.is-large):has(>a:nth-child(12)) .concept-title h2{font-size:clamp(15px,1.12vw,22px)}
+  .concept-grid:not(.is-large):has(>a:nth-child(12)) .concept-title{gap:.55vw}
+  .concept-grid:not(.is-large):has(>a:nth-child(12)) .concept-title svg{display:none}
+}
 .concept-grid.is-large{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.6vw}
+.concept-grid.is-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .concept-grid a{display:block;min-width:0;animation:px-in .36s ease both}
 .concept-grid figure{position:relative;background:#f3f5f8;aspect-ratio:16/10;transition:transform .25s,box-shadow .25s}
 .concept-grid figure:after{content:'';position:absolute;inset:0;border:1px solid #15243726;transition:border-color .22s}
@@ -50,8 +57,9 @@
   .choice-index header{min-height:69px;gap:13px}
   .choice-index header h1{font-size:16px;padding-left:13px;letter-spacing:-.045em}
   .choice-index .wordmark{width:100px}
-  .concept-filter{gap:5vw}
-  .concept-filter button{gap:5px;font-size:15px}
+  .concept-filter{gap:4vw}
+  .concept-filter button{gap:5px;font-size:15px;white-space:nowrap}
+  .concept-filter button:not(:first-child) span{display:none}
   .concept-size span{display:none}
   .concept-tools{gap:5px;margin:12px 0 21px}
   .concept-grid{row-gap:26px}
@@ -65,6 +73,14 @@
   .choice-index .wordmark{width:83px}
   .choice-index header{gap:9px}
   .choice-index header h1{font-size:15px;padding-left:9px}
-  .concept-filter{gap:4vw}
+  .concept-filter{gap:3.1vw}
+  .concept-filter button span{display:none}
+  .concept-size{min-width:28px}
   .concept-filter button{font-size:14px}
+}
+@media(max-width:415px){
+  :lang(en) .concept-filter{gap:3vw}
+  :lang(en) .concept-filter button{font-size:clamp(13px,3.7vw,15px)}
+  :lang(en) .concept-filter button span{display:none}
+  .concept-size{min-width:30px}
 }

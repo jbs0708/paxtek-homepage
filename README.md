@@ -1,10 +1,25 @@
-# 팍스텍 홈페이지 시안 1~10
+# 팍스텍 홈페이지 시안 1~12
 
-**[시안 10개 비교하기](https://jbs0708.github.io/paxtek-homepage/)** · [English](https://jbs0708.github.io/paxtek-homepage/?lang=en)
+**[11·12안 비교하기](https://jbs0708.github.io/paxtek-homepage/?group=latest)** · [전체 12개 시안](https://jbs0708.github.io/paxtek-homepage/) · [English](https://jbs0708.github.io/paxtek-homepage/?lang=en)
 
-첫 화면에서 번호나 사진을 선택해 원하는 시안을 엽니다. **원페이지**와 **다중 페이지**로 나눠 볼 수 있습니다. **크게 보기**를 선택하면 미리보기가 확대됩니다. 각 화면의 **시안 비교**로 첫 화면에 돌아옵니다.
+첫 화면에서 번호나 사진을 눌러 시안을 엽니다. **원페이지**, **다중 페이지**, **새 시안** 중 한 가지를 선택하면 해당 시안만 모아 볼 수 있습니다. 각 화면의 **시안 비교**로 첫 화면에 돌아옵니다.
 
-[![전체 10개 시안](./전체%20시안%20비교.jpg)](https://jbs0708.github.io/paxtek-homepage/)
+## 새 시안 11·12
+
+[![11·12안 PC 화면 비교](./11-12%20시안%20비교.jpg)](https://jbs0708.github.io/paxtek-homepage/?group=latest)
+
+[모바일 첫 화면 비교](./11-12%20모바일%20비교.jpg) · [영문 비교](https://jbs0708.github.io/paxtek-homepage/?group=latest&lang=en)
+
+| 시안 | 첫 화면에서 시작하는 탐색 순서 |
+| --- | --- |
+| [11안 유압 설계와 제품](https://jbs0708.github.io/paxtek-homepage/11/) | 5안의 슬로건과 밸브 단면도를 짙은 남색 배경에 배치했습니다. [2안 방식의 쇼케이스](https://jbs0708.github.io/paxtek-homepage/11/#products)에서 대표 밸브 4종을 살펴본 뒤 [가공·측정·조립과 시험](https://jbs0708.github.io/paxtek-homepage/11/#technology), [밀양 사업장](https://jbs0708.github.io/paxtek-homepage/11/#plant)으로 이어집니다. [전체 제품](https://jbs0708.github.io/paxtek-homepage/11/#catalog)은 필요할 때 펼쳐 볼 수 있습니다. |
+| [12안 대표 제품과 기업 소개](https://jbs0708.github.io/paxtek-homepage/12/) | 1안의 배너에 팍스텍 CMJ160을 크게 배치했습니다. 모델명을 누르면 사양이 열립니다. [회사 소개](https://jbs0708.github.io/paxtek-homepage/12/#company)에서 밸브의 역할을 읽고 [제품 목록](https://jbs0708.github.io/paxtek-homepage/12/#products)으로 이동합니다. |
+
+12안의 첫 화면에는 팍스텍의 CMJ160 제품 렌더링과 별도로 생성한 작업대 배경을 사용했습니다. [이미지 출처와 생성 기록](IMAGES-11-12.md)을 참고하세요.
+
+## 전체 시안
+
+[![전체 12개 시안](./전체%20시안%20비교.jpg)](https://jbs0708.github.io/paxtek-homepage/)
 
 ## 다중 페이지 7~10
 
@@ -30,7 +45,7 @@
 
 ## 원페이지 1~6
 
-[원페이지 6개 모아 보기](https://jbs0708.github.io/paxtek-homepage/?group=single)에서 미리보기를 누르면 해당 디자인으로 이동합니다. 개별 화면의 하단과 모바일 전체 메뉴에서 **시안 비교**를 선택할 수 있습니다.
+[원페이지 8개 모아 보기](https://jbs0708.github.io/paxtek-homepage/?group=single)에는 1~6안과 11·12안이 있습니다. 개별 화면의 하단과 모바일 전체 메뉴에서 **시안 비교**를 선택할 수 있습니다.
 
 | 바로가기 | 첫 화면과 탐색 방식 |
 | --- | --- |
@@ -54,7 +69,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`pnpm build`는 정적 파일을 `dist/`에 만들고 `scripts/offline.mjs`로 `새 시안 보기.html`을 생성합니다. 로컬 HTML 한 파일을 Chrome이나 Edge로 열면 사진, 제품 13종, 도면과 다운로드 문서가 포함된 시안 10개를 서버 없이 볼 수 있습니다. 지도, 메일, 전화는 외부 서비스 또는 기기의 앱으로 연결됩니다. `pnpm preview`로 로컬 빌드를 확인할 수 있습니다.
+`pnpm build`는 정적 파일을 `dist/`에 만들고 `scripts/offline.mjs`로 `새 시안 보기.html`을 생성합니다. 로컬 HTML 한 파일을 Chrome이나 Edge로 열면 사진, 제품 13종, 도면과 다운로드 문서가 포함된 시안 12개를 서버 없이 볼 수 있습니다. 지도, 메일, 전화는 외부 서비스 또는 기기의 앱으로 연결됩니다. `pnpm preview`로 로컬 빌드를 확인할 수 있습니다.
 
 ## GitHub Pages 배포
 
@@ -64,9 +79,9 @@ pnpm dev
 
 - 제품 13종의 이름과 설명, 사양, 연혁, 인증, 대표 연락처는 `src/data.js`에서 관리합니다. 번역은 한국어, 영어 순서입니다.
 - 7~10안은 `src/editions/`의 `corporate`, `indexed`, `book`, `panels` 파일에서 수정합니다. 각 파일은 JSX와 CSS로 나뉩니다. 경로는 `routes.js`와 `navigation.jsx`, 제품은 `parts.jsx`, 회사 정보와 정책은 `contents.jsx`에 있습니다.
-- 1~6안의 첫 화면은 `src/heroes.jsx`와 `src/*-hero.css`에 있습니다. 공통 메뉴, 언어, 비교 창과 연락처는 `src/main.jsx`, 제품 검색과 상세 화면은 `src/catalog.jsx`, 나머지 본문은 `src/sections.jsx`에서 수정합니다.
+- 1~6안과 11·12안의 첫 화면은 `src/heroes.jsx`와 `src/*-hero.css`에 있습니다. 11·12안에만 적용하는 스타일은 `src/stories.css`에 있습니다. 공통 메뉴, 언어, 연락처는 `src/main.jsx`, 제품 검색과 상세 화면은 `src/catalog.jsx`, 나머지 본문은 `src/sections.jsx`에서 수정합니다.
 - 회사와 공장 소개, 로고는 국·영문 회사소개서에서 가져왔습니다. 두 소개서에서 수량이 서로 다른 호닝기와 세척기는 대수를 표시하지 않았습니다. RCS200은 해당 모델 전용 카탈로그의 입구 압력과 제어 유량을 적용했습니다.
 - 고객이 직접 열 수 있는 원문은 `public/docs/`의 ESG PDF 4개와 제품 PPTX 3개입니다. 카탈로그에는 원문에 기재된 담당자 이메일이 있습니다. 회사소개서와 인증서 원본은 저장소와 배포 파일에서 제외했습니다.
 - 문의는 메일 앱과 전화 앱을 연결합니다. 별도 접수 서버나 데이터베이스는 없습니다. 주소는 외부 지도 서비스에서 엽니다.
-- 실제 제품 및 설비 이미지와 연출 이미지의 구분, 생성 프롬프트는 [초기 이미지 기록](IMAGES.md)과 [추가 이미지 기록](IMAGES-7-10.md)에 있습니다. 시안 비교용 화면 이미지는 `public/previews/`에 있습니다. 첫 화면이 바뀌면 한국어와 영어의 WebP 화면 캡처를 교체한 뒤 다시 빌드합니다.
+- 제품 및 설비 이미지의 출처와 연출 이미지 생성 프롬프트는 [1~6안](IMAGES.md), [7~10안](IMAGES-7-10.md), [11·12안](IMAGES-11-12.md)에서 확인할 수 있습니다. 시안 비교용 화면 이미지는 `public/previews/`에 있습니다. 첫 화면이 바뀌면 한국어와 영어의 WebP 화면 캡처를 교체한 뒤 다시 빌드합니다.
 - 화면 구성은 [Bosch Rexroth](https://www.boschrexroth.com/en/us/)의 적용 분야별 진입 방식과 [현대건설기계](https://www.hyundai-ce.com/ko)의 제품 탐색·문의 흐름을 참고했습니다. [Danfoss Power Solutions](https://www.danfoss.com/en/about-danfoss/our-businesses/power-solutions/)의 제품과 지속가능경영 소개 방식도 참고했습니다. 다른 회사의 로고와 사진은 사용하지 않았습니다.

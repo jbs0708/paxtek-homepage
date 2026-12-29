@@ -6,20 +6,22 @@ import '@fontsource-variable/space-grotesk'
 import '@fontsource/barlow-condensed/latin-700.css'
 import { Site, useSite } from './context'
 import { orders, nav, email, phone, address, number, history, credentials } from './data'
-import { designs } from './designs'
+import { designs, singlePage } from './designs'
 import { Hero } from './heroes'
 import { Section, ProductDialog } from './sections'
 import './base.css'
 import './heroes.css'
 import './sections.css'
+import './stories.css'
 import { isEdition } from './editions/navigation'
 import { NewApp } from './editions/entry'
 import { localPath, offlineDesign, originalHref, resource } from './urls'
 
 const path = offlineDesign ? '/'+offlineDesign : localPath().replace(/\/index\.html$/, '').replace(/\/$/, '')
-const design = designs.findIndex((_,i) => path === '/' + (i+1)) + 1 || 1
-const { theme, productShowcase } = designs[design-1]
-const sections = orders[theme-1]
+const {id:design, theme, productShowcase, story} = singlePage(path) || designs[0]
+const sections = story ? ['company','products','technology','plant','esg'] : orders[theme-1]
+// The blueprint cover doubles as the company introduction in design 11.
+const bodySections = story==='flow' ? sections.slice(1) : sections
 
 function Brand({ home = false }) {
   const mark = <span className="wordmark"><img src={resource('/images/paxtek.png')} alt="PAXTEK" width="573" height="170" /></span>
@@ -160,13 +162,13 @@ function App() {
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
     return ()=>io.disconnect()
   },[])
-  return <Site.Provider value={{design:theme,productShowcase,t,en,setEn,open,close}}>
-    <div id="top" className={'site theme-'+theme} data-design={design}>
+  return <Site.Provider value={{design:theme,productShowcase,story,t,en,setEn,open,close}}>
+    <div id="top" className={'site theme-'+theme+(story?' story story-'+story:'')} data-design={design}>
       <a href="#main" className="skip">{t('본문 바로가기','Skip to content')}</a>
       <Header/>
       <main id="main">
         <Hero/>
-        {sections.map(id=><Section id={id} key={id}/>)}
+        {bodySections.map(id=><Section id={id} key={id}/>)}
       </main>
       <Contact/>
       {modal && <Dialog key={modal.kind} modal={modal} close={close}/>}

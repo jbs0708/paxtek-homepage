@@ -24,24 +24,24 @@ const descriptions=[
   ['에너지 회수 기술과 환경 정책','Energy recovery and ESG policies'],
   ['도면과 단면으로 살펴보는 밸브','Valve drawings and cross sections'],
   ['기업 소개에 이어지는 제품 쇼케이스','Company profile with a product showcase'],
-  ['메뉴별로 나뉜 기업 정보와 기술 자료','Company and technology by topic'],
+  ['메뉴별 기업 정보와 기술 자료','Company and technology by topic'],
   ['제품군별 검색과 사진·목록 전환','Filter models and switch views'],
   ['책장을 넘기며 읽는 공장 이야기','A factory story told in chapters'],
-  ['다섯 장의 사진에서 고르는 주제','Five photos open five topics']
+  ['다섯 장의 사진에서 고르는 주제','Five photos open five topics'],
+  ['밸브 단면도에서 제품과 공정으로','From cross sections to production'],
+  ['CMJ160으로 시작하는 회사 이야기','Meet PAXTEK through the CMJ160']
 ]
-const allDesigns=[
-  ...designs.map(({name},index)=>({id:index+1,label:name})),
-  ...editions
-]
+const originals=designs.map(({id,name})=>({id,label:name,single:true}))
+const allDesigns=[...originals,...editions].sort((a,b)=>a.id-b.id)
 const groups=[
   {key:'',name:['전체','All'],items:allDesigns},
-  {key:'single',name:['원페이지','Single page'],items:allDesigns.slice(0,designs.length)},
-  {key:'multi',name:['다중 페이지','Multi-page'],items:editions}
+  {key:'single',name:['원페이지','Single page'],items:originals},
+  {key:'multi',name:['다중 페이지','Multi-page'],items:editions},
+  {key:'latest',name:['새 시안','Latest'],items:originals.filter(d=>[11,12].includes(d.id))}
 ]
 
-function DesignPreview({design:{id,label}}){
+function DesignPreview({design:{id,label,single}}){
   const {t,en}=usePage()
-  const single=id<=designs.length
   const Anchor=single?'a':Link
   const destination=single?{href:originalHref(id,en)}:{to:'/'+id}
   return <Anchor {...destination} data-id={id} aria-label={t(id+'안 ','Design '+id+' ')+t(label)}>
@@ -60,6 +60,7 @@ function DesignPreview({design:{id,label}}){
 function DesignIndex(){
   const {t,params,go}=usePage()
   const group=groups.find(g=>g.key===params.get('group'))||groups[0]
+  const latest=group.key==='latest'
   const large=params.get('size')==='large'
   return <div className="choice-index">
     <header>
@@ -74,13 +75,13 @@ function DesignIndex(){
             {t(name)}<span>{items.length}</span>
           </button>)}
         </div>
-        <button className="concept-size" onClick={()=>go(null,{size:large?null:'large'},true)}
+        {!latest&&<button className="concept-size" onClick={()=>go(null,{size:large?null:'large'},true)}
           aria-label={large?t('작게 보기','Compact previews'):t('크게 보기','Large previews')}>
           {large?<Grid2X2 size={18}/>:<Scan size={19}/>}
           <span>{large?t('작게 보기','Compact previews'):t('크게 보기','Large previews')}</span>
-        </button>
+        </button>}
       </div>
-      <div className={'concept-grid'+(large?' is-large':'')}>
+      <div className={'concept-grid'+(latest?' is-large is-pair':large?' is-large':'')}>
         {group.items.map(item=><DesignPreview key={item.id} design={item}/>)}
       </div>
     </main>

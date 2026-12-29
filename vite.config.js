@@ -13,7 +13,7 @@ export default defineConfig({
     name: 'static-design-routes',
     writeBundle(options) {
       // Support direct navigation on plain static hosts without rewrite rules.
-      for (const route of [...designs.map((_,i)=>String(i+1)), ...routes]) {
+      for (const route of [...designs.map(d=>String(d.id)), ...routes]) {
         const dir = resolve(options.dir, route)
         mkdirSync(dir, { recursive: true })
         copyFileSync(resolve(options.dir, 'index.html'), resolve(dir, 'index.html'))

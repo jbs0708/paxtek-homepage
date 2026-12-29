@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Plus, Pause, Play, Leaf, ScanLine, Box, MoveUpRight, Maximize2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Plus, Minus, Pause, Play, Leaf, ScanLine, Box, MoveUpRight, Maximize2 } from 'lucide-react'
 import { useSite } from './context'
 import { byId, number, photo, processSteps } from './data'
 
@@ -22,11 +22,34 @@ const banners = [
   { image:'river', label:'Sustainability', title:['에너지를 다시 쓰는\n유압 기술','Recovering energy\nin motion'], sub:['유압 장비가 움직일 때 생기는 에너지를 회수하는 기술을 연구합니다.','We research ways to recover energy as hydraulic equipment moves.'],link:'esg',action:['지속가능경영 보기','Sustainability'] }
 ]
 
-function CompanyHero() {
+const mainValve=byId('cmj160')
+const valveCover={...banners[0], image:'workbench', link:'company', action:['회사 소개','About PAXTEK']}
+
+function ValveOnBench(){
   const {t}=useSite()
+  return <div className="valve-stage">
+    {/* The catalog render stays intact. Knock out its white matte only on this cover. */}
+    <svg className="filter-svg" width="0" height="0" aria-hidden="true">
+      <filter id="valve-matte" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 0 17.6" result="matte"/>
+        <feMorphology in="matte" operator="erode" radius=".65" result="edge"/>
+        <feComponentTransfer in="SourceGraphic">
+          <feFuncR type="linear" slope="1.09"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope="1.17"/>
+        </feComponentTransfer>
+        <feComposite in2="edge" operator="in"/>
+      </filter>
+    </svg>
+    <div className="valve-shadow"/>
+    <img src={photo(mainValve.id)} width="1179" height="832" fetchPriority="high" alt={'PAXTEK CMJ160 '+t(mainValve.name)}/>
+  </div>
+}
+
+function CompanyHero() {
+  const {t,story,open}=useSite()
   const [index,setIndex]=useState(0)
   const [play,setPlay]=useState(false)
-  const item=banners[index]
+  const showValve=story==='valve' && index===0
+  const item=showValve?valveCover:banners[index]
   const step=delta=>setIndex(i=>(i+delta+banners.length)%banners.length)
   const swipe=useSwipe(()=>step(1),()=>step(-1))
   useEffect(()=>{
@@ -34,7 +57,7 @@ function CompanyHero() {
     const timer=setTimeout(()=>step(1),7000)
     return ()=>clearTimeout(timer)
   },[play,index])
-  return <section className="film hero" {...swipe} aria-label={t('팍스텍 주요 소식','PAXTEK highlights')}>
+  return <section className={'film hero'+(showValve?' valve-cover':'')} {...swipe} aria-label={t('팍스텍 주요 소식','PAXTEK highlights')}>
     <div className={'film-bg '+item.image} key={item.image}><img src={photo(item.image)} fetchPriority="high" alt=""/></div>
     <div className="wrap film-inner">
       <div className="film-content" key={item.label} aria-live={play?'off':'polite'}>
@@ -43,6 +66,7 @@ function CompanyHero() {
         <p>{t(item.sub)}</p>
         <a className="cta" href={'#'+item.link}>{t(item.action)}<ArrowRight size={21}/></a>
       </div>
+      {showValve&&<ValveOnBench/>}
       <div className="film-foot">
         <div className="film-controls">
           <button onClick={()=>step(-1)} aria-label={t('이전 슬라이드','Previous slide')}><ChevronLeft/></button>
@@ -52,14 +76,16 @@ function CompanyHero() {
           <span>{number(banners.length)}</span>
           <button className="play" aria-label={play?t('슬라이드 정지','Pause slideshow'):t('슬라이드 자동 재생','Play slideshow')} onClick={()=>setPlay(v=>!v)}>{play?<Pause size={14} fill="currentColor"/>:<Play size={13} fill="currentColor"/>}</button>
         </div>
-        <a href="#company" className="scroll-link">Scroll down<ArrowDown size={18} strokeWidth={1.5}/></a>
+        {showValve?<button className="valve-credit" onClick={()=>open('product',mainValve)}>
+          <strong>{mainValve.model}</strong><span>{t(mainValve.name)}</span><ArrowUpRight size={18}/>
+        </button>:<a href="#company" className="scroll-link">Scroll down<ArrowDown size={18} strokeWidth={1.5}/></a>}
       </div>
     </div>
   </section>
 }
 
 const featured=['cmj160','cmj80','rcs200','rlv32'].map(byId)
-export function ProductShowcase({embedded=false}){
+export function ProductShowcase({embedded=false,toggleCatalog,catalogOpen}){
   const [current,setCurrent]=useState(0)
   const ModelTitle=embedded?'h2':'h1'
   const {t,open}=useSite()
@@ -78,7 +104,9 @@ export function ProductShowcase({embedded=false}){
           <dl className="spec-row">{p.specs.slice(0,2).map(([label,n])=><div key={t(label)}><dt>{t(label)}</dt><dd>{n.split(' ')[0]} <small>{n.split(' ')[1]}</small></dd></div>)}</dl>
           {embedded ? <div className="show-actions">
             {details}
-            <a href="#catalog">{t('전체 제품','All products')}<ArrowDown size={17}/></a>
+            {toggleCatalog?<button className="show-catalog" aria-expanded={catalogOpen} aria-controls="catalog" onClick={toggleCatalog}>
+              {catalogOpen?t('목록 접기','Hide catalog'):t('전체 제품','All products')}{catalogOpen?<Minus size={17}/>:<Plus size={17}/>}
+            </button>:<a href="#catalog">{t('전체 제품','All products')}<ArrowDown size={17}/></a>}
           </div> : details}
         </div>
         <div className="show-visual">
@@ -150,26 +178,28 @@ function EarthHero() {
 
 const drawings=['dpcf','dpcr','hrdv'].map(byId)
 function BlueprintHero(){
-  const {t,open}=useSite()
+  const {t,open,story}=useSite()
+  const flow=story==='flow'
   const [p,setP]=useState(drawings[0])
   const [cut,setCut]=useState(true)
   const src=p.views[cut?1:0]
-  return <section className="blueprint hero">
+  return <section className="blueprint hero" id={flow?'company':undefined}>
     <svg className="filter-svg" width="0" height="0" aria-hidden="true">
       <filter id="blue-lines" colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
         <feColorMatrix type="saturate" values="0" result="gray"/>
         <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" divisor="0.86" preserveAlpha="true" result="lines"/>
-        <feComponentTransfer in="gray" result="shading"><feFuncR type="linear" slope="-.12" intercept=".12"/><feFuncG type="linear" slope="-.25" intercept=".25"/><feFuncB type="linear" slope="-.48" intercept=".48"/></feComponentTransfer>
+        <feComponentTransfer in="gray" result="shading"><feFuncR type="linear" slope="-.12" intercept=".12"/><feFuncG type="linear" slope={flow?'-.4':'-.25'} intercept={flow?'.4':'.25'}/><feFuncB type="linear" slope="-.48" intercept=".48"/></feComponentTransfer>
         <feBlend mode="screen" in="lines" in2="shading"/>
       </filter>
     </svg>
     <div className="drawing-grid"/>
     <div className="wrap drawing-inner">
       <div className="research-copy">
-        <div className="eyebrow">PAXTEK &nbsp;/&nbsp; Research & Development</div>
+        <div className="eyebrow">PAXTEK &nbsp;/&nbsp; {flow?'Hydraulic Engineering':'Research & Development'}</div>
         <h1>{t('유압의 흐름을\n설계합니다','Designing the\nflow of power')}</h1>
-        <p>{t('팍스텍 기술연구소는 장비의 동작에 맞춰 밸브 내부의 유로와 제어 특성을 설계합니다.','Our R&D center designs valve flow paths and control characteristics around the movements of your machine.')}</p>
-        <a href="#technology" className="cta">{t('연구개발 역량','Explore R&D')}<ArrowDown size={18}/></a>
+        {flow?<p>{t('팍스텍은 건설기계와 특장차의 움직임을 제어하는 유압 밸브를 설계하고 만듭니다.','PAXTEK designs and manufactures hydraulic valves that control the movement of construction machinery and special-purpose vehicles.')}</p>:
+          <p>{t('팍스텍 기술연구소는 장비의 동작에 맞춰 밸브 내부의 유로와 제어 특성을 설계합니다.','Our R&D center designs valve flow paths and control characteristics around the movements of your machine.')}</p>}
+        <a href={flow?'#products':'#technology'} className="cta">{flow?t('제품 살펴보기','Explore products'):t('연구개발 역량','Explore R&D')}<ArrowDown size={18}/></a>
       </div>
       <div className="drawing">
         <div className="drawing-head"><span>FIG. {number(drawings.indexOf(p)+1)} &nbsp; / &nbsp; {p.model}</span>

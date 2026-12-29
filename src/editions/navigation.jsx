@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useState } from 
 import { nav, byId } from '../data'
 import { editions, topics } from './routes'
 import { localPath, offline, offlineDesign, resource, route } from '../urls'
+import { singlePage } from '../designs'
 export {resource} from '../urls'
 
 export const labels = {
@@ -10,7 +11,7 @@ export const labels = {
 }
 export const img = name => resource('/images/'+name+'.webp')
 const current=()=>offline ? location.hash.slice(1)||'/'+location.search : localPath()+location.search
-export const isEdition=offline ? !offlineDesign : !/^\/[1-6](\/|$)/.test(localPath())
+export const isEdition=offline ? !offlineDesign : !singlePage(localPath().replace(/\/index\.html$/,'').replace(/\/$/,''))
 
 const Pages=createContext(null)
 export const usePage=()=>useContext(Pages)

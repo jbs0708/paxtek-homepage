@@ -9,6 +9,7 @@ export const nav = {
   company: ['회사소개', 'Company'],
   products: ['제품소개', 'Products'],
   technology: ['기술과 품질', 'Technology'],
+  plant: ['밀양 사업장', 'Miryang plant'],
   esg: ['지속가능경영', 'Sustainability'],
   contact: ['문의하기', 'Contact us']
 }
