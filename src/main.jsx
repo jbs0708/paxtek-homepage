@@ -28,6 +28,35 @@ const sections = story ? ['company','products','technology','plant','esg'] : ord
 // The blueprint cover doubles as the company introduction in design 11.
 const bodySections = story==='flow' ? sections.slice(1) : sections
 
+// Keep real links for copying and opening in another tab, but scroll in place on a normal click.
+function scrollToSection(event) {
+  if(event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  const link=event.target.closest('a[href^="#"]')
+  if(!link) return
+  const target=document.getElementById(link.hash.slice(1))
+  if(!target) return
+  event.preventDefault()
+  // Wait for the mobile menu to close before moving keyboard focus.
+  requestAnimationFrame(()=>{
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    target.scrollIntoView()
+  })
+}
+
+function openSharedSection() {
+  const target=document.getElementById(location.hash.slice(1))
+  if(!target) return
+  requestAnimationFrame(()=>{
+    if(story==='flow' && location.hash==='#'+target.id) {
+      const url=new URL(location.href)
+      url.hash=''
+      window.history.replaceState(window.history.state,'',url)
+    }
+    target.scrollIntoView({behavior:'instant'})
+  })
+}
+
 function Brand({ home = false }) {
   const mark = <span className="wordmark"><img src={resource('/images/paxtek.png')} alt="PAXTEK" width="573" height="170" /></span>
   return home ? <a className="home" href="#top" aria-label="PAXTEK Home">{mark}</a> : mark
@@ -156,8 +185,8 @@ function App() {
     document.title = en ? 'PAXTEK | Hydraulic Solutions' : '팍스텍㈜ | 유압 솔루션 전문기업'
   },[en])
   useEffect(()=>{
-    const target=document.getElementById(location.hash.slice(1))
-    if (target) requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'}))
+    openSharedSection()
+    if(story==='flow') window.addEventListener('hashchange',openSharedSection)
     const io = new IntersectionObserver(entries=>{
       for (const e of entries) if(e.isIntersecting){
         e.target.classList.add('in-view')
@@ -165,10 +194,14 @@ function App() {
       }
     },{rootMargin:'0px 0px 20px'})
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
-    return ()=>io.disconnect()
+    return ()=>{
+      io.disconnect()
+      window.removeEventListener('hashchange',openSharedSection)
+    }
   },[])
   return <Site.Provider value={{design:theme,productShowcase,story,nav,t,en,setEn,open,close}}>
-    <div id="top" className={'site theme-'+theme+(story?' story story-'+story:'')} data-design={design}>
+    <div id="top" className={'site theme-'+theme+(story?' story story-'+story:'')} data-design={design}
+      onClick={story==='flow'?scrollToSection:undefined}>
       <a href="#main" className="skip">{t('본문 바로가기','Skip to content')}</a>
       <Header/>
       <main id="main">

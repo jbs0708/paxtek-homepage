@@ -150,7 +150,6 @@ function FlowProducts(){
     setCatalogOpen(!catalogOpen)
     const target=catalogOpen?'products':'catalog'
     requestAnimationFrame(()=>{
-      window.history.replaceState(null,'','#'+target)
       document.getElementById(target)?.scrollIntoView()
       if(catalogOpen)document.querySelector('.show-catalog')?.focus({preventScroll:true})
       else document.getElementById(target)?.focus({preventScroll:true})
