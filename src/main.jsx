@@ -5,7 +5,7 @@ import 'pretendard/dist/web/variable/pretendardvariable.css'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource/barlow-condensed/latin-700.css'
 import { Site, useSite } from './context'
-import { orders, nav, email, phone, address, number, history, credentials } from './data'
+import { orders, nav as defaultNav, email, phone, address, number, history, credentials } from './data'
 import { designs, singlePage } from './designs'
 import { Hero } from './heroes'
 import { Section, ProductDialog } from './sections'
@@ -19,6 +19,11 @@ import { localPath, offlineDesign, originalHref, resource } from './urls'
 
 const path = offlineDesign ? '/'+offlineDesign : localPath().replace(/\/index\.html$/, '').replace(/\/$/, '')
 const {id:design, theme, productShowcase, story} = singlePage(path) || designs[0]
+const nav = story==='flow' ? {
+  ...defaultNav,
+  plant: ['사업장 위치', defaultNav.plant[1]],
+  esg: ['ESG경영', defaultNav.esg[1]]
+} : defaultNav
 const sections = story ? ['company','products','technology','plant','esg'] : orders[theme-1]
 // The blueprint cover doubles as the company introduction in design 11.
 const bodySections = story==='flow' ? sections.slice(1) : sections
@@ -162,7 +167,7 @@ function App() {
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
     return ()=>io.disconnect()
   },[])
-  return <Site.Provider value={{design:theme,productShowcase,story,t,en,setEn,open,close}}>
+  return <Site.Provider value={{design:theme,productShowcase,story,nav,t,en,setEn,open,close}}>
     <div id="top" className={'site theme-'+theme+(story?' story story-'+story:'')} data-design={design}>
       <a href="#main" className="skip">{t('본문 바로가기','Skip to content')}</a>
       <Header/>

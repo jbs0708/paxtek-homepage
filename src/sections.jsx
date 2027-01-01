@@ -116,13 +116,13 @@ function Doc({item}){
 }
 
 function Sustainability(){
-  const {t,design}=useSite()
+  const {t,design,nav}=useSite()
   const [active,setActive]=useState(0)
   const icons=[Leaf,HeartHandshake,Scale]
   const selected=esg[active]
   return <div className="wrap">
     <div className="esg-head">
-      <div className="section-heading"><div className="eyebrow">Sustainability</div><h2>{t('지속가능경영','Sustainability')}</h2></div>
+      <div className="section-heading"><div className="eyebrow">Sustainability</div><h2>{t(nav.esg)}</h2></div>
       <Doc/>
     </div>
     <div className="esg-layout">
