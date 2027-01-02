@@ -62,9 +62,12 @@
 .flow-drawing .drawing-art button:hover svg{background:#f1f7f9;color:var(--blue)}
 .drawing-controls,.drawing-play{display:flex;align-items:center}
 .drawing-controls{justify-content:space-between;gap:10px}
-.drawing-play{min-height:44px;gap:16px;padding:0 6px 0 10px;color:#cce5ed}
+.flow-drawing .drawing-select button{min-height:44px;font-size:19px;font-weight:550}
+.flow-drawing .drawing-select button:before{box-sizing:border-box;width:14px;height:14px;flex:none}
+.drawing-play{min-height:48px;gap:18px;padding:0 6px 0 10px;color:#cce5ed}
+.drawing-play svg{width:20px;height:20px}
 .drawing-play:hover{color:white}
-.drawing-play span{width:clamp(45px,6.4vw,118px);height:2px;background:#b7e4f44f}
+.drawing-play span{width:clamp(60px,7.8vw,144px);height:3px;background:#b7e4f44f}
 .drawing-play i{display:block;width:100%;height:100%;background:#8de3d5;transform-origin:left;animation:flow-time linear both}
 @keyframes flow-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes flow-appear{from{opacity:0;transform:translateY(5px) scale(.945)}to{opacity:1;transform:none}}
@@ -98,8 +101,10 @@
 @media(max-width:990px){
   .story-flow .show-catalog{font-size:14px;gap:6px}
   .flow-drawing .drawing-select{gap:21px}
-  .flow-drawing .drawing-select button{font-size:14px;gap:7px}
+  .flow-drawing .drawing-select button{font-size:16px;gap:8px}
+  .flow-drawing .drawing-select button:before{width:12px;height:12px}
   .flow-drawing .drawing-play{gap:12px;padding-inline:0}
+  .drawing-play svg{width:18px;height:18px}
 }
 @media(max-width:760px){
   .story-flow .drawing-grid{mask-image:linear-gradient(transparent 20%,black 64%)}
@@ -115,9 +120,9 @@
 }
 @media(max-width:375px){
   .flow-drawing .drawing-select{gap:15px}
-  .flow-drawing .drawing-select button{gap:5px;font-size:13px}
-  .flow-drawing .drawing-play{gap:8px}
-  .flow-drawing .drawing-play span{width:35px}
+  .flow-drawing .drawing-select button{gap:6px;font-size:15px}
+  .flow-drawing .drawing-play{gap:10px}
+  .flow-drawing .drawing-play span{width:48px}
 }
 @media(max-height:740px) and (max-width:500px){
   .story-flow .drawing-inner{padding-block:26px 16px;gap:20px}
