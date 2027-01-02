@@ -28,7 +28,7 @@ const descriptions=[
   ['제품군별 검색과 사진·목록 전환','Filter models and switch views'],
   ['책장을 넘기며 읽는 공장 이야기','A factory story told in chapters'],
   ['다섯 장의 사진에서 고르는 주제','Five photos open five topics'],
-  ['밸브 단면도에서 제품과 공정으로','From cross sections to production'],
+  ['밸브 3종의 외형과 제조 공정','Three valve families and production'],
   ['CMJ160으로 시작하는 회사 이야기','Meet PAXTEK through the CMJ160']
 ]
 const originals=designs.map(({id,name})=>({id,label:name,single:true}))

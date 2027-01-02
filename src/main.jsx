@@ -9,10 +9,12 @@ import { orders, nav as defaultNav, email, phone, address, number, history, cred
 import { designs, singlePage } from './designs'
 import { Hero } from './heroes'
 import { Section, ProductDialog } from './sections'
+import { FlowMenu } from './customer'
 import './base.css'
 import './heroes.css'
 import './sections.css'
 import './stories.css'
+import './customer.css'
 import { isEdition } from './editions/navigation'
 import { NewApp } from './editions/entry'
 import { localPath, offlineDesign, originalHref, resource } from './urls'
@@ -21,12 +23,14 @@ const path = offlineDesign ? '/'+offlineDesign : localPath().replace(/\/index\.h
 const {id:design, theme, productShowcase, story} = singlePage(path) || designs[0]
 const nav = story==='flow' ? {
   ...defaultNav,
-  plant: ['사업장 위치', defaultNav.plant[1]],
+  plant: ['사업장 위치', 'Location'],
+  support: ['고객지원', 'Customer support'],
   esg: ['ESG경영', defaultNav.esg[1]]
 } : defaultNav
-const sections = story ? ['company','products','technology','plant','esg'] : orders[theme-1]
-// The blueprint cover doubles as the company introduction in design 11.
-const bodySections = story==='flow' ? sections.slice(1) : sections
+const flow=story==='flow'
+const sections = story ? ['company','products','technology',flow?'support':'plant','esg'] : orders[theme-1]
+// The cover introduces PAXTEK. Location stays in the tour and under Company in the menu.
+const bodySections = flow ? ['products','technology','plant','support','esg'] : sections
 
 // Keep real links for copying and opening in another tab, but scroll in place on a normal click.
 function scrollToSection(event) {
@@ -82,7 +86,7 @@ function Header() {
     <div className="mast-inner">
       <Brand home />
       <nav aria-label={t('주요 메뉴','Main navigation')}>
-        {sections.map(id => <a key={id} href={'#'+id}>{t(nav[id])}</a>)}
+        {flow?<FlowMenu items={sections}/>:sections.map(id => <a key={id} href={'#'+id}>{t(nav[id])}</a>)}
       </nav>
       <div className="tools">
         <Language/>
@@ -159,7 +163,8 @@ function Dialog({modal,close}) {
         <button className="close" aria-label={t('닫기','Close')} onClick={close}><X size={24} strokeWidth={1.6}/></button>
       </div>
       {kind==='menu' && <>
-        <nav>{[...sections,'contact'].map((id,i)=><a key={id} href={'#'+id} onClick={close}><small>{number(i+1)}</small>{t(nav[id])}<ArrowDown/></a>)}</nav>
+        <nav>{flow?<FlowMenu items={[...sections,'contact']} mobile/>:
+          [...sections,'contact'].map((id,i)=><a key={id} href={'#'+id} onClick={close}><small>{number(i+1)}</small>{t(nav[id])}<ArrowDown/></a>)}</nav>
         <div className="menu-end"><Language/><CompareLink/></div>
       </>}
       {kind==='product' && <ProductDialog item={item} initialView={initialView}/>}
@@ -172,6 +177,7 @@ function Dialog({modal,close}) {
 function App() {
   const [en, setEn] = useState(()=>new URLSearchParams(location.search).get('lang')==='en')
   const [modal,setModal]=useState(null)
+  const [supportTopic,selectSupport]=useState('news')
   const t=(a,b)=>Array.isArray(a)?a[+en]:en && b!==undefined?b:a
   const open=(kind,item,initialView=0)=>setModal({kind,item,initialView})
   const close=()=>setModal(null)
@@ -199,7 +205,7 @@ function App() {
       window.removeEventListener('hashchange',openSharedSection)
     }
   },[])
-  return <Site.Provider value={{design:theme,productShowcase,story,nav,t,en,setEn,open,close}}>
+  return <Site.Provider value={{design:theme,productShowcase,story,nav,t,en,setEn,open,close,supportTopic,selectSupport}}>
     <div id="top" className={'site theme-'+theme+(story?' story story-'+story:'')} data-design={design}
       onClick={story==='flow'?scrollToSection:undefined}>
       <a href="#main" className="skip">{t('본문 바로가기','Skip to content')}</a>

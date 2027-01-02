@@ -12,8 +12,10 @@
 
 | 시안 | 첫 화면에서 시작하는 탐색 순서 |
 | --- | --- |
-| [11안 유압 설계와 제품](https://jbs0708.github.io/paxtek-homepage/11/) | 5안의 슬로건과 밸브 단면도를 짙은 남색 배경에 배치했습니다. [2안 방식의 쇼케이스](https://jbs0708.github.io/paxtek-homepage/11/#products)에서 대표 밸브 4종을 살펴본 뒤 [가공·측정·조립과 시험](https://jbs0708.github.io/paxtek-homepage/11/#technology), [밀양 사업장](https://jbs0708.github.io/paxtek-homepage/11/#plant)으로 이어집니다. [전체 제품](https://jbs0708.github.io/paxtek-homepage/11/#catalog)은 필요할 때 펼쳐 볼 수 있습니다. |
+| [11안 유압 설계와 제품](https://jbs0708.github.io/paxtek-homepage/11/) | 첫 화면에서 CME100, RCS200, DPCF의 외형이 5초마다 바뀝니다. MCV, RCV, PCV로 직접 선택하고 그림을 눌러 제품 상세 정보를 확인할 수 있습니다. [제품 쇼케이스](https://jbs0708.github.io/paxtek-homepage/11/#products) 아래에 [전체 제품](https://jbs0708.github.io/paxtek-homepage/11/#catalog)을 펼치면 13종을 검색할 수 있습니다. |
 | [12안 대표 제품과 기업 소개](https://jbs0708.github.io/paxtek-homepage/12/) | 1안의 배너에 팍스텍 CMJ160을 크게 배치했습니다. 모델명을 누르면 사양이 열립니다. [회사 소개](https://jbs0708.github.io/paxtek-homepage/12/#company)에서 밸브의 역할을 읽고 [제품 목록](https://jbs0708.github.io/paxtek-homepage/12/#products)으로 이동합니다. |
+
+11안의 **회사소개**에서 [사업장 위치](https://jbs0708.github.io/paxtek-homepage/11/#plant), 회사 연혁, 인증과 특허를 볼 수 있습니다. [고객지원](https://jbs0708.github.io/paxtek-homepage/11/#support)에는 공지사항, Q&A, 기술자료, 적용사례, 채용정보가 있습니다. 메뉴로 이동해도 주소는 그대로 유지됩니다. 기기에서 동작 줄이기를 설정한 경우 첫 화면의 자동 전환은 정지 상태로 시작합니다.
 
 12안의 첫 화면에는 팍스텍의 CMJ160 제품 렌더링과 별도로 생성한 작업대 배경을 사용했습니다. [이미지 출처와 생성 기록](IMAGES-11-12.md)을 참고하세요.
 
@@ -80,6 +82,7 @@ pnpm dev
 - 제품 13종의 이름과 설명, 사양, 연혁, 인증, 대표 연락처는 `src/data.js`에서 관리합니다. 번역은 한국어, 영어 순서입니다.
 - 7~10안은 `src/editions/`의 `corporate`, `indexed`, `book`, `panels` 파일에서 수정합니다. 각 파일은 JSX와 CSS로 나뉩니다. 경로는 `routes.js`와 `navigation.jsx`, 제품은 `parts.jsx`, 회사 정보와 정책은 `contents.jsx`에 있습니다.
 - 1~6안과 11·12안의 첫 화면은 `src/heroes.jsx`와 `src/*-hero.css`에 있습니다. 11·12안에만 적용하는 스타일은 `src/stories.css`에 있습니다. 공통 메뉴, 언어, 연락처는 `src/main.jsx`, 제품 검색과 상세 화면은 `src/catalog.jsx`, 나머지 본문은 `src/sections.jsx`에서 수정합니다.
+- 11안의 회사소개 하위 메뉴와 고객지원 항목은 `src/customer.jsx`, 관련 스타일은 `src/customer.css`에 있습니다. 공지사항과 Q&A는 정적 콘텐츠이며 채용 문의는 이메일로 연결됩니다.
 - 회사와 공장 소개, 로고는 국·영문 회사소개서에서 가져왔습니다. 두 소개서에서 수량이 서로 다른 호닝기와 세척기는 대수를 표시하지 않았습니다. RCS200은 해당 모델 전용 카탈로그의 입구 압력과 제어 유량을 적용했습니다.
 - 고객이 직접 열 수 있는 원문은 `public/docs/`의 ESG PDF 4개와 제품 PPTX 3개입니다. 카탈로그에는 원문에 기재된 담당자 이메일이 있습니다. 회사소개서와 인증서 원본은 저장소와 배포 파일에서 제외했습니다.
 - 문의는 메일 앱과 전화 앱을 연결합니다. 별도 접수 서버나 데이터베이스는 없습니다. 주소는 외부 지도 서비스에서 엽니다.

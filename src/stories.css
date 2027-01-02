@@ -47,17 +47,42 @@
 .story-flow .blueprint{background:radial-gradient(ellipse at 80% 60%,#1b485b 0%,transparent 57%),linear-gradient(150deg,var(--blue) 24%,#0c3046 100%)}
 .story-flow .drawing-grid{background-size:clamp(31px,2.85vw,54px) clamp(31px,2.85vw,54px);background-image:linear-gradient(#c9eeff10 1px,transparent 1px),linear-gradient(90deg,#c9eeff10 1px,transparent 1px);mask-image:linear-gradient(90deg,transparent 6%,#000 60%)}
 .story-flow .blueprint .eyebrow{color:#a5cfda}
-.story-flow .blueprint p{color:#d8e5ec;max-width:min(85%,26em)}
+.story-flow .blueprint h1{font:645 min(4.9vw,82px)/1.035 var(--heading);letter-spacing:-.064em;white-space:nowrap;margin-block:26px 30px}
+.story-flow .blueprint h1 span{color:#8de3d5;word-spacing:-.16em}
+.flow-slogan{display:block;max-width:90%;font-size:clamp(19px,1.53vw,27px);font-weight:630;letter-spacing:-.038em;line-height:1.4}
+.story-flow .blueprint p{margin-top:10px;color:#d8e5ec;max-width:min(87%,21em);text-wrap:balance}
+:lang(en) .story-flow .blueprint p{max-width:min(90%,25em)}
 .story-flow .blueprint .cta,.story-flow .contact-link{background:#f5fafd}
 .story-flow .blueprint .cta:hover,.story-flow .contact-link:hover{background:#c7e9ec}
 .story-flow .blueprint .cta:hover svg{transform:translateY(3px)}
-.story-flow .drawing-modes,.story-flow .drawing-art button{background:#0b233780}
-.story-flow .drawing-modes,.story-flow .drawing-art,.story-flow .drawing-art button{border-color:#b6dbe06b}
-.story-flow .drawing-modes [aria-pressed=true],.story-flow .drawing-art button:hover{background:#f1f7f9;color:var(--blue)}
+.flow-drawing .drawing-head strong{font-size:clamp(14px,1vw,18px);font-weight:530;color:#b9dce4}
+.flow-drawing .drawing-art{border-color:#b6dbe06b;touch-action:pan-y pinch-zoom}
+.flow-drawing .drawing-art button{inset:0;width:100%;height:100%;background:transparent;border:0;place-items:end;padding:14px;cursor:zoom-in}
+.flow-drawing .drawing-art button svg{box-sizing:content-box;padding:10px;background:#0b233780;border:1px solid #b6dbe06b}
+.flow-drawing .drawing-art button:hover svg{background:#f1f7f9;color:var(--blue)}
+.drawing-controls,.drawing-play{display:flex;align-items:center}
+.drawing-controls{justify-content:space-between;gap:10px}
+.drawing-play{min-height:44px;gap:16px;padding:0 6px 0 10px;color:#cce5ed}
+.drawing-play:hover{color:white}
+.drawing-play span{width:clamp(45px,6.4vw,118px);height:2px;background:#b7e4f44f}
+.drawing-play i{display:block;width:100%;height:100%;background:#8de3d5;transform-origin:left;animation:flow-time linear both}
+@keyframes flow-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes flow-appear{from{opacity:0;transform:translateY(5px) scale(.945)}to{opacity:1;transform:none}}
 .story-flow .drawing-select button:not([aria-pressed=true]){color:#b1ceda}
 .story-flow .drawing-select button:hover{color:#fff}
 .story-flow .drawing-select button[aria-pressed=true]:before{border-color:#8de3d5;background:#8de3d5}
-.story-flow .drawing-art img{max-width:90%;max-height:87%}
+.flow-drawing .drawing-art img[hidden]{display:none}
+.flow-drawing .drawing-art img{max-width:90%;max-height:87%;animation:flow-appear .55s cubic-bezier(.2,.6,.3,1)}
+/* Taper the shadows in the source renders at the edges of the drawing. */
+.flow-drawing [data-model="cme100"]{
+  mask-image:linear-gradient(90deg,transparent,#000 2.6%),linear-gradient(#000 97.4%,transparent),
+    linear-gradient(159deg,#000 71%,transparent 76%),linear-gradient(190deg,#000 91.8%,transparent 94%);
+  mask-composite:intersect
+}
+.flow-drawing [data-model="rcs200"]{
+  mask-image:linear-gradient(90deg,transparent,#000 12% 87%,transparent),linear-gradient(#000 96%,transparent);
+  mask-composite:intersect
+}
 .story-flow .embedded-showroom{--accent:#125573;--radius:3px;color:var(--ink);background:linear-gradient(117deg,#fafcfd,#f2f6f8 48%,#dce6eb)}
 .story-flow .show-controls{border-radius:4px}
 .story-flow .show-list button[aria-pressed=true]:after{width:85%;height:3px}
@@ -72,19 +97,34 @@
 .story-flow .outreach .eyebrow{color:#a1d0d8}
 @media(max-width:990px){
   .story-flow .show-catalog{font-size:14px;gap:6px}
+  .flow-drawing .drawing-select{gap:21px}
+  .flow-drawing .drawing-select button{font-size:14px;gap:7px}
+  .flow-drawing .drawing-play{gap:12px;padding-inline:0}
 }
 @media(max-width:760px){
   .story-flow .drawing-grid{mask-image:linear-gradient(transparent 20%,black 64%)}
-  .story-flow .blueprint p{max-width:25em;text-wrap:balance}
-  .story-flow .drawing-inner{gap:clamp(26px,4.2svh,41px)}
-  .story-flow .drawing-art img{max-width:82%;margin-right:7%}
+  .story-flow .blueprint h1{font-size:clamp(36px,11.9vw,65px);margin-block:18px 20px}
+  .flow-slogan{font-size:clamp(17px,4.8vw,23px);max-width:100%}
+  .story-flow .blueprint p{font-size:15px;max-width:21em;margin-top:6px}
+  :lang(en) .story-flow .blueprint p{max-width:26em}
+  .story-flow .drawing-inner{gap:clamp(28px,4.3svh,41px);padding-block:clamp(32px,5svh,60px) 23px}
+  .flow-drawing .drawing-art img{max-width:90%;margin-right:0}
+  .flow-drawing .drawing-art button{padding:9px}
+  .flow-drawing .drawing-art button svg{padding:8px}
+  .flow-drawing .drawing-head strong{font-size:13px}
+}
+@media(max-width:375px){
+  .flow-drawing .drawing-select{gap:15px}
+  .flow-drawing .drawing-select button{gap:5px;font-size:13px}
+  .flow-drawing .drawing-play{gap:8px}
+  .flow-drawing .drawing-play span{width:35px}
 }
 @media(max-height:740px) and (max-width:500px){
   .story-flow .drawing-inner{padding-block:26px 16px;gap:20px}
-  .story-flow .blueprint h1{font-size:36px;margin-block:14px 11px}
-  .story-flow .blueprint p{font-size:15px}
+  .story-flow .blueprint h1{font-size:min(11.7vw,41px);margin-block:14px 12px}
+  .story-flow .blueprint p{font-size:14px}
   .story-flow .blueprint .cta{margin-top:16px}
-  .story-flow .drawing-art{height:clamp(155px,26svh,193px);margin:14px 0 8px}
+  .story-flow .drawing-art{height:clamp(145px,25svh,185px);margin:14px 0 8px}
 }
 
 /* 12 — full-bleed first slide, using the supplied CMJ160 against a studio plate. */

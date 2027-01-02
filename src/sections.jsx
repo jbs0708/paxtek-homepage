@@ -4,6 +4,7 @@ import {useSite} from './context'
 import {resource} from './urls'
 import {Catalog} from './catalog'
 import {ProductShowcase} from './heroes'
+import {CustomerSupport} from './customer'
 import {address, processSteps, esg, number, photo} from './data'
 export {ProductDialog} from './catalog'
 
@@ -57,9 +58,12 @@ function Plant(){
   return <div className="wrap">
     <div className="company-grid">
       <div className="section-heading">
-        <div className="eyebrow">Miryang Plant</div>
+        <div className="eyebrow">{story==='flow'?'About PAXTEK / Miryang Plant':'Miryang Plant'}</div>
         <h2>{t('경남 밀양에서 만듭니다','Made in Miryang, Korea')}</h2>
-        <p>{t('팍스텍은 2011년 밀양 사포산업단지로 이전했습니다. 본사와 공장이 한곳에 있어 설계한 밸브를 직접 가공하고 조립한 뒤 성능을 확인합니다.','PAXTEK moved to the Sapo Industrial Complex in 2011. Our headquarters and factory share one site, where we design, machine, assemble and test our valves.')}</p>
+        <p>{story==='flow'
+          ? t('팍스텍은 2000년 설립한 유압밸브 전문기업입니다. 2011년 밀양 사포산업단지로 이전해 본사와 공장에서 설계부터 가공, 조립, 성능 시험까지 진행합니다.','Founded in 2000, PAXTEK specializes in hydraulic valves. Since 2011, we have designed, machined, assembled and tested valves at our headquarters and plant in Miryang.')
+          : t('팍스텍은 2011년 밀양 사포산업단지로 이전했습니다. 본사와 공장이 한곳에 있어 설계한 밸브를 직접 가공하고 조립한 뒤 성능을 확인합니다.','PAXTEK moved to the Sapo Industrial Complex in 2011. Our headquarters and factory share one site, where we design, machine, assemble and test our valves.')}</p>
+        {story==='flow'&&<h3 className="location-label">{t('사업장 위치','Location')}</h3>}
         <a className="plant-map" href={map} target="_blank" rel="noreferrer">
           <MapPin size={20}/><span>{t(address)}</span><strong>{t('지도 보기','View map')}<ArrowUpRight size={16}/></strong>
         </a>
@@ -170,6 +174,6 @@ export function Section({id}) {
     <ProductShowcase embedded/>
     <section id="catalog" className="products section reveal"><Catalog/></section>
   </>
-  const Content={company:Company,products:Catalog,technology:Technology,plant:Plant,esg:Sustainability}[id]
+  const Content={company:Company,products:Catalog,technology:Technology,plant:Plant,support:CustomerSupport,esg:Sustainability}[id]
   return <section id={id} className={id+' section reveal'}><Content/></section>
 }

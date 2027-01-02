@@ -177,6 +177,61 @@ function EarthHero() {
 }
 
 const drawings=['dpcf','dpcr','hrdv'].map(byId)
+const flowValves=['cme100','rcs200','dpcf'].map(byId)
+const cycleMs=5000
+
+function FlowDrawing(){
+  const {t,open}=useSite()
+  const frame=useRef(null)
+  const [index,setIndex]=useState(0)
+  const [play,setPlay]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [visible,setVisible]=useState(false)
+  const item=flowValves[index]
+  const running=play&&visible
+
+  useEffect(()=>{
+    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting))
+    observer.observe(frame.current)
+    return ()=>observer.disconnect()
+  },[])
+  useEffect(()=>{
+    if(!running) return
+    const timer=setTimeout(()=>setIndex(i=>(i+1)%flowValves.length),cycleMs)
+    return ()=>clearTimeout(timer)
+  },[running,index])
+
+  function choose(i){
+    setPlay(false)
+    setIndex((i+flowValves.length)%flowValves.length)
+  }
+  const swipe=useSwipe(()=>choose(index+1),()=>choose(index-1))
+  const inspect=()=>{setPlay(false);open('product',item)}
+  const detailLabel=item.model+' '+t('제품 상세보기','product details')
+  return <div className="drawing flow-drawing" ref={frame} role="group" aria-label={t('제품군별 대표 밸브','Featured valve families')}>
+    <div className="drawing-head" aria-live={running?'off':'polite'} aria-atomic="true">
+      <span>FIG. {number(index+1)} &nbsp; / &nbsp; {item.model}</span>
+      <strong>{t(item.name)}</strong>
+    </div>
+    <div className="drawing-art" {...swipe}>
+      <span className="ticks"/><span className="ticks lower"/>
+      {flowValves.map((valve,i)=><img key={valve.id} data-model={valve.id} hidden={index!==i} src={photo(valve.views[0])}
+        alt={valve.model+' '+t('외형','exterior')} fetchPriority={i===0?'high':'low'}/>)}
+      <button aria-label={detailLabel} title={detailLabel} onClick={inspect}><Maximize2 size={20}/></button>
+    </div>
+    <div className="drawing-controls">
+      <div className="drawing-select">
+        {flowValves.map((valve,i)=><button key={valve.id} onClick={()=>choose(i)}
+          aria-pressed={index===i} aria-label={valve.family+' · '+valve.model}>{valve.family}</button>)}
+      </div>
+      <button className="drawing-play" aria-label={play?t('자동 전환 일시정지','Pause slideshow'):t('자동 전환 재생','Play slideshow')}
+        onClick={()=>setPlay(v=>!v)}>
+        <span aria-hidden="true">{running&&<i key={index} style={{animationDuration:cycleMs+'ms'}}/>}</span>
+        {play?<Pause size={15} fill="currentColor"/>:<Play size={14} fill="currentColor"/>}
+      </button>
+    </div>
+  </div>
+}
+
 function BlueprintHero(){
   const {t,open,story}=useSite()
   const flow=story==='flow'
@@ -196,12 +251,17 @@ function BlueprintHero(){
     <div className="wrap drawing-inner">
       <div className="research-copy">
         <div className="eyebrow">PAXTEK &nbsp;/&nbsp; {flow?'Hydraulic Engineering':'Research & Development'}</div>
-        <h1>{t('유압의 흐름을\n설계합니다','Designing the\nflow of power')}</h1>
-        {flow?<p>{t('팍스텍은 건설기계와 특장차의 움직임을 제어하는 유압 밸브를 설계하고 만듭니다.','PAXTEK designs and manufactures hydraulic valves that control the movement of construction machinery and special-purpose vehicles.')}</p>:
-          <p>{t('팍스텍 기술연구소는 장비의 동작에 맞춰 밸브 내부의 유로와 제어 특성을 설계합니다.','Our R&D center designs valve flow paths and control characteristics around the movements of your machine.')}</p>}
+        {flow?<>
+          <h1 lang="en">Hydraulic <br/>Valve Solution<span> !</span></h1>
+          <strong className="flow-slogan">{t('유압유의 흐름을 설계합니다!', 'We design the flow of hydraulic fluid!')}</strong>
+          <p>{t('팍스텍은 건설기계를 위한 유압밸브와 유압솔루션을 설계하고 만듭니다!', 'PAXTEK designs and manufactures hydraulic valves and develops hydraulic solutions for construction machinery.')}</p>
+        </>:<>
+          <h1>{t('유압의 흐름을\n설계합니다','Designing the\nflow of power')}</h1>
+          <p>{t('팍스텍 기술연구소는 장비의 동작에 맞춰 밸브 내부의 유로와 제어 특성을 설계합니다.','Our R&D center designs valve flow paths and control characteristics around the movements of your machine.')}</p>
+        </>}
         <a href={flow?'#products':'#technology'} className="cta">{flow?t('제품 살펴보기','Explore products'):t('연구개발 역량','Explore R&D')}<ArrowDown size={18}/></a>
       </div>
-      <div className="drawing">
+      {flow?<FlowDrawing/>:<div className="drawing">
         <div className="drawing-head"><span>FIG. {number(drawings.indexOf(p)+1)} &nbsp; / &nbsp; {p.model}</span>
           <div className="drawing-modes">
             <button onClick={()=>setCut(false)} aria-pressed={!cut}><Box size={16}/>{t('외형','Exterior')}</button>
@@ -216,7 +276,7 @@ function BlueprintHero(){
         <div className="drawing-select">
           {drawings.map(item=><button key={item.id} onClick={()=>setP(item)} aria-pressed={p===item}>{item.model}</button>)}
         </div>
-      </div>
+      </div>}
     </div>
   </section>
 }
